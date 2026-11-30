@@ -25,13 +25,8 @@ app.use(express.urlencoded({ extended: true }));
 // Serve static files
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Home route
-app.get('/', (req, res) => {
-    res.send(`
-        <h1>Lost and Found Management System</h1>
-        <p>Express server is running successfully.</p>
-    `);
-});
+// Member 3: Homepage, browsing and item details
+app.use('/', require('./routes/itemRoutes'));
 
 // Health check route
 app.get('/health', (req, res) => {
