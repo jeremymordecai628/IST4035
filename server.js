@@ -25,6 +25,9 @@ app.use(express.urlencoded({ extended: true }));
 // Serve static files
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Member 2: Lost and found reporting
+app.use('/', require('./routes/reportRoutes'));
+
 // Member 3: Homepage, browsing and item details
 app.use('/', require('./routes/itemRoutes'));
 
