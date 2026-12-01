@@ -1,0 +1,13 @@
+<%- include('partials/header', { extraCss: '/css/reports.css' }) %>
+
+<div class="container">
+  <div class="rp-wrap">
+    <section class="rp-page rp-page-lost">
+      <h1>Report a lost item</h1>
+      <p class="rp-lead">Tell us what you lost and where. We will match it against items handed in and contact you by email if it turns up.</p>
+      <%- include('partials/report-form', { type: 'lost' }) %>
+    </section>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,133 @@
+<%
+  const isFound = type === 'found';
+  const val = (k) => (values && values[k]) || '';
+  const err = (k) => (errors && errors[k]) || '';
+  const attrs = (k) => `id="${k}" name="${k}" aria-describedby="err-${k}"` + (err(k) ? ' aria-invalid="true"' : '');
+%>
+<% if (message) { %>
+  <div class="rp-alert rp-error" role="alert" tabindex="-1" id="serverMessage"><%= message %></div>
+<% } %>
+<div class="rp-alert rp-error" role="alert" tabindex="-1" id="clientSummary" hidden></div>
+
+<form class="rp-form" id="reportForm" method="POST" action="/report/<%= type %>" enctype="multipart/form-data" novalidate
+      data-type="<%= type %>" data-max-mb="<%= maxImageMB %>">
+
+  <fieldset>
+    <legend>About the item</legend>
+
+    <div class="rp-field">
+      <label for="title">Item name <span class="rp-req">required</span></label>
+      <input type="text" <%- attrs('title') %> maxlength="80" value="<%= val('title') %>"
+             placeholder="<%= isFound ? 'e.g. Black Dell charger' : 'e.g. Navy blue backpack' %>">
+      <p class="rp-error-text" id="err-title"><%= err('title') %></p>
+    </div>
+
+    <div class="rp-row">
+      <div class="rp-field">
+        <label for="category">Category <span class="rp-req">required</span></label>
+        <select <%- attrs('category') %>>
+          <option value="">Choose a category</option>
+          <% meta.categories.forEach((c) => { %><option <%= val('category') === c ? 'selected' : '' %>><%= c %></option><% }) %>
+        </select>
+        <p class="rp-error-text" id="err-category"><%= err('category') %></p>
+      </div>
+      <div class="rp-field">
+        <label for="date">Date <%= isFound ? 'found' : 'lost' %> <span class="rp-req">required</span></label>
+        <input type="date" <%- attrs('date') %> max="<%= today %>" value="<%= val('date') || today %>">
+        <p class="rp-error-text" id="err-date"><%= err('date') %></p>
+      </div>
+    </div>
+
+    <div class="rp-row">
+      <div class="rp-field">
+        <label for="location">Where on campus? <span class="rp-req">required</span></label>
+        <select <%- attrs('location') %>>
+          <option value="">Choose a location</option>
+          <% meta.locations.forEach((l) => { %><option <%= val('location') === l ? 'selected' : '' %>><%= l %></option><% }) %>
+        </select>
+        <p class="rp-error-text" id="err-location"><%= err('location') %></p>
+      </div>
+      <div class="rp-field">
+        <label for="locationDetail">Exact spot <span class="rp-opt">optional</span></label>
+        <input type="text" <%- attrs('locationDetail') %> maxlength="120" value="<%= val('locationDetail') %>"
+               placeholder="e.g. Second floor, near the window">
+        <p class="rp-error-text" id="err-locationDetail"><%= err('locationDetail') %></p>
+      </div>
+    </div>
+
+    <div class="rp-field">
+      <label for="description">Description <span class="rp-req">required</span></label>
+      <textarea <%- attrs('description') %> maxlength="800" rows="4"
+        placeholder="Brand, colour, size, marks, what was inside…"><%= val('description') %></textarea>
+      <p class="rp-hint"><span id="descCount">0</span>/800 characters</p>
+      <p class="rp-error-text" id="err-description"><%= err('description') %></p>
+    </div>
+
+    <div class="rp-field">
+      <label for="image">Photo <span class="rp-opt">optional</span></label>
+      <input type="file" <%- attrs('image') %> accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+      <p class="rp-hint">JPG, JPEG or PNG, up to <%= maxImageMB %> MB. A clear photo helps the owner recognise it.</p>
+      <img id="imagePreview" class="rp-preview" alt="Preview of the chosen photo" hidden>
+      <p class="rp-error-text" id="err-image"><%= err('image') %></p>
+    </div>
+  </fieldset>
+
+  <% if (isFound) { %>
+  <fieldset>
+    <legend>Where is it now?</legend>
+    <div class="rp-row">
+      <div class="rp-field">
+        <label for="storedAt">Current location of the item <span class="rp-req">required</span></label>
+        <select <%- attrs('storedAt') %>>
+          <option value="">Choose one</option>
+          <% meta.storageOptions.forEach((s) => { %><option <%= val('storedAt') === s ? 'selected' : '' %>><%= s %></option><% }) %>
+        </select>
+        <p class="rp-hint">Please hand found items to the Security Office.</p>
+        <p class="rp-error-text" id="err-storedAt"><%= err('storedAt') %></p>
+      </div>
+      <div class="rp-field">
+        <label for="secretDetail">Hidden detail for verification <span class="rp-opt">optional</span></label>
+        <input type="text" <%- attrs('secretDetail') %> maxlength="300" value="<%= val('secretDetail') %>"
+               placeholder="e.g. initials inside, lock screen photo">
+        <p class="rp-hint">Never shown publicly. The Security Office uses it to confirm the real owner.</p>
+        <p class="rp-error-text" id="err-secretDetail"><%= err('secretDetail') %></p>
+      </div>
+    </div>
+  </fieldset>
+  <% } %>
+
+  <fieldset>
+    <legend>Your contact details</legend>
+    <div class="rp-row">
+      <div class="rp-field">
+        <label for="name">Full name <span class="rp-req">required</span></label>
+        <input type="text" <%- attrs('name') %> maxlength="80" autocomplete="name" value="<%= val('name') %>">
+        <p class="rp-error-text" id="err-name"><%= err('name') %></p>
+      </div>
+      <div class="rp-field">
+        <label for="email">Email <span class="rp-req">required</span></label>
+        <input type="email" <%- attrs('email') %> maxlength="120" autocomplete="email" value="<%= val('email') %>" placeholder="you@example.com">
+        <p class="rp-error-text" id="err-email"><%= err('email') %></p>
+      </div>
+    </div>
+    <div class="rp-row">
+      <div class="rp-field">
+        <label for="studentId">Student or staff ID <span class="rp-opt">optional</span></label>
+        <input type="text" <%- attrs('studentId') %> maxlength="12" value="<%= val('studentId') %>">
+        <p class="rp-error-text" id="err-studentId"><%= err('studentId') %></p>
+      </div>
+      <div class="rp-field">
+        <label for="phone">Phone <span class="rp-opt">optional</span></label>
+        <input type="tel" <%- attrs('phone') %> maxlength="20" autocomplete="tel" value="<%= val('phone') %>" placeholder="+254 712 345 678">
+        <p class="rp-error-text" id="err-phone"><%= err('phone') %></p>
+      </div>
+    </div>
+    <p class="rp-hint">Your email and phone are never shown publicly. Only the Security Office can see them.</p>
+  </fieldset>
+
+  <button type="submit" class="rp-submit rp-<%= type %>" id="submitBtn">
+    <%= isFound ? 'Log found item' : 'Report lost item' %>
+  </button>
+</form>
+
+<script src="/js/report.js"></script>
