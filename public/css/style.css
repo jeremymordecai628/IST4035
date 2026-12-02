@@ -1,17 +1,4 @@
-/* public/css/style.css (Member 3) - the shared look of the whole site.
-   ---------------------------------------------------------------------
-   CLASS CHEAT SHEET for teammates (just use these class names in your views)
-   Layout   : .container  .section  .page-head  .card  .card-grid  .breadcrumb
-   Buttons  : .btn + .btn-primary | .btn-gold | .btn-light | .btn-danger | .btn-success | .btn-sm
-   Forms    : wrap each input in .field (label + input/select/textarea), put .form-card on the <form>,
-              .form-row for two fields side by side, .form-hint for small help text, .form-actions for buttons
-   Alerts   : .alert + .alert-success | .alert-error | .alert-info | .alert-warning
-   Badges   : .badge + .badge-lost | .badge-found | .status-open | .status-review | .status-ready
-              | .status-returned | .status-removed | .status-pending | .status-approved | .status-rejected
-   Tables   : wrap <table class="table"> in <div class="table-wrap"> (scrolls on phones)
-   Admin    : .admin-stats > .stat (number + label), .actions (row of small buttons in a table cell)
-   Misc     : .empty-state  .privacy-note  .visually-hidden  .text-muted
-   --------------------------------------------------------------------- */
+/* public/css/style.css (Member 3) - the shared look of the whole site.*/
 
 :root {
   --navy: #0f2f5c;
