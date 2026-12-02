@@ -34,7 +34,12 @@ app.use(session({
 // Middleware configuration
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(session({secret: process.env.SESSION_SECRET || 'development-secret-change-this',resave: false,saveUninitialized: false}));
+
+// Lets every page (the menu in the header) know if the admin is logged in
+app.use((req, res, next) => {
+    res.locals.isAdmin = Boolean(req.session && req.session.isAdmin);
+    next();
+});
 
 // Serve static files
 app.use(express.static(path.join(__dirname, 'public')));

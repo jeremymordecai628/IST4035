@@ -1,46 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | USIU-Africa Lost & Found</title>
-    <link rel="stylesheet" href="/css/style.css">
-</head>
-<body>
-    <main class="container">
-        <h1>Admin Dashboard</h1>
-        <p>USIU-Africa Lost & Found Management System</p>
+<%- include('partials/header', { title: 'Admin Dashboard', active: 'admin' }) %>
 
-        <form action="/admin/logout" method="POST">
-            <button type="submit">Log Out</button>
-        </form>
+<div class="container">
+  <div class="page-head">
+    <h1>Admin Dashboard</h1>
+    <p>Review the claims students have submitted.</p>
+  </div>
 
-        <h2>Submitted Claims</h2>
+  <% if (claims.length === 0) { %>
+    <div class="empty-state">
+      <h3>No claims yet</h3>
+      <p>Claims appear here when a student claims a found item.</p>
+    </div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>Item</th><th>Claimant</th><th>Email</th><th>Phone</th><th>Proof of ownership</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <% claims.forEach(function (claim) { %>
+            <tr>
+              <td><%= claim.itemName %></td>
+              <td><%= claim.name %></td>
+              <td><%= claim.email %></td>
+              <td><%= claim.phone %></td>
+              <td><%= claim.proof %></td>
+              <td><span class="badge status-<%= claim.status.toLowerCase() %>"><%= claim.status %></span></td>
+              <td>
+                <% if (claim.status === 'Pending') { %>
+                  <div class="actions">
+                    <form action="/admin/claims/<%= claim.id %>/approve" method="POST" data-confirm="Approve this claim? The item will be marked Returned.">
+                      <button class="btn btn-success btn-sm" type="submit">Approve</button>
+                    </form>
+                    <form action="/admin/claims/<%= claim.id %>/reject" method="POST" data-confirm="Reject this claim?">
+                      <button class="btn btn-danger btn-sm" type="submit">Reject</button>
+                    </form>
+                  </div>
+                <% } else { %>
+                  <span class="text-muted">Done</span>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
 
-        <% if (claims.length === 0) { %>
-            <p>No claims have been submitted yet.</p>
-        <% } else { %>
-            <% claims.forEach(claim => { %>
-                <section class="claim-card">
-                    <h3><%= claim.itemName %></h3>
-                    <p><strong>Claimant:</strong> <%= claim.name %></p>
-                    <p><strong>Email:</strong> <%= claim.email %></p>
-                    <p><strong>Phone:</strong> <%= claim.phone %></p>
-                    <p><strong>Proof:</strong> <%= claim.proof %></p>
-                    <p><strong>Status:</strong> <%= claim.status %></p>
-
-                    <% if (claim.status === 'Pending') { %>
-                        <form action="/admin/claims/<%= claim.id %>/approve" method="POST">
-                            <button type="submit">Approve</button>
-                        </form>
-
-                        <form action="/admin/claims/<%= claim.id %>/reject" method="POST">
-                            <button type="submit">Reject</button>
-                        </form>
-                    <% } %>
-                </section>
-            <% }) %>
-        <% } %>
-    </main>
-</body>
-</html>
+<%- include('partials/footer') %>
