@@ -8,5 +8,24 @@
     "location": "Library",
     "status": "Open",
     "eventDate": "2026-11-20"
+  },
+  {
+    "id": "LST-DB2B68",
+    "reportType": "lost",
+    "itemName": "keys",
+    "category": "Keys",
+    "description": "10 bundles of keys",
+    "location": "Lecture Halls",
+    "locationDetail": "",
+    "eventDate": "2026-12-02",
+    "storageLocation": "",
+    "verificationDetail": "",
+    "imagePath": "/uploads/0c02b315574c8f8e4c5c4d88.jpg",
+    "status": "Open",
+    "createdAt": "2026-12-02T05:19:49.110Z",
+    "reporterName": "Jane",
+    "reporterEmail": "janedoe@usiu.ac.ke",
+    "reporterPhone": "",
+    "reporterStudentId": ""
   }
 ]

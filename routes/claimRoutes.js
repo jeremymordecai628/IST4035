@@ -29,7 +29,7 @@ router.get('/:id/claim', (req, res) => {
 
   if (!item || item.reportType !== 'found' ||
       !['Open', 'Under Review'].includes(item.status)) {
-    return res.status(404).send('Item is not available for claiming.');
+    return res.status(404).render('item-details', { title: 'Item not found', active: 'browse', item: null, canClaim: false, success: '' });
   }
 
   res.render('claim-item', {
@@ -49,17 +49,17 @@ router.post('/:id/claim', (req, res) => {
 
   if (!item || item.reportType !== 'found' ||
       !['Open', 'Under Review'].includes(item.status)) {
-    return res.status(404).send('Item is not available for claiming.');
+    return res.status(404).render('item-details', { title: 'Item not found', active: 'browse', item: null, canClaim: false, success: '' });
   }
 
   if (![name, email, phone, proof].every(
     value => typeof value === 'string' && value.trim()
   )) {
-    return res.status(400).send('Please complete all fields.');
+    return res.status(400).render('claim-item', { title: 'Claim This Item', active: 'browse', item, error: 'Please complete all fields.' });
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-    return res.status(400).send('Please enter a valid email address.');
+    return res.status(400).render('claim-item', { title: 'Claim This Item', active: 'browse', item, error: 'Please enter a valid email address.' });
   }
 
   const claims = readData(claimsFile);
@@ -71,7 +71,7 @@ router.post('/:id/claim', (req, res) => {
   );
 
   if (duplicate) {
-    return res.status(409).send('You have already submitted a claim for this item.');
+    return res.status(409).render('claim-item', { title: 'Claim This Item', active: 'browse', item, error: 'You have already submitted a claim for this item.' });
   }
 
   const claim = {
@@ -89,7 +89,7 @@ router.post('/:id/claim', (req, res) => {
   claims.push(claim);
   saveClaims(claims);
 
-  res.send('Your claim has been submitted successfully. It is now awaiting admin review.');
+  res.render('claim-success', { title: 'Claim Submitted', active: 'browse', itemName: item.itemName });
 });
 
 module.exports = router;

@@ -1,0 +1,17 @@
+{
+  "name": "lost_and_found",
+  "version": "1.0.0",
+  "description": "Lost and Found Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.0",
+    "dotenv": "^16.0.0",
+    "ejs": "^3.1.0",
+    "express": "^5.0.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0"
+  }
+}
